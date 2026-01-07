@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ang Polygamy: Hindi Kasalanan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            color: #e94560;
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.7);
+        }
+        
+        .image-container {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .image-box {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 10px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 2s ease, transform 0.5s ease;
+        }
+        
+        .image-box:hover img {
+            filter: hue-rotate(90deg) saturate(1.5);
+            transform: scale(1.05);
+        }
+        
+        .image-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 50%, rgba(233, 69, 96, 0.4) 100%);
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+        
+        .image-box:hover::after {
+            opacity: 1;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(233, 69, 96, 0.2);
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .clickable {
+            color: #4fbdba;
+            cursor: pointer;
+            text-decoration: underline;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+        
+        .clickable:hover {
+            color: #7ec8e3;
+            text-shadow: 0 0 5px rgba(126, 200, 227, 0.7);
+        }
+        
+        .clickable.male-voice {
+            color: #4fbdba;
+        }
+        
+        .clickable.female-voice {
+            color: #e94560;
+        }
+        
+        .glow-text {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #e94560, 0 0 20px #e94560;
+            }
+            to {
+                text-shadow: 0 0 10px #fff, 0 0 15px #4fbdba, 0 0 20px #4fbdba, 0 0 25px #4fbdba;
+            }
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            background: rgba(233, 69, 96, 0.2);
+            border: 1px solid #e94560;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: rgba(233, 69, 96, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.3);
+        }
+        
+        .voice-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            display: none;
+        }
+        
+        .voice-indicator.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="glow-text">Ang Polygamy: Hindi Kasalanan</h1>
+        
+        <div class="image-container">
+            <div class="image-box">
+                <img src="https://picsum.photos/seed/polygamy1/300/200.jpg" alt="Polygamy Image 1">
+            </div>
+            <div class="image-box">
+                <img src="https://picsum.photos/seed/polygamy2/300/200.jpg" alt="Polygamy Image 2">
+            </div>
+            <div class="image-box">
+                <img src="https://picsum.photos/seed/polygamy3/300/200.jpg" alt="Polygamy Image 3">
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn" id="maleVoiceBtn">Lalaking Boses</button>
+            <button class="btn" id="femaleVoiceBtn">Babaeng Boses</button>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bahagi</th>
+                        <th>Paliwanag</th>
+                        <th>Sanggunian sa Bibliya</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="clickable male-voice" data-text="Ang polygyny ay ang pagkakaroon ng higit sa isang asawa ng lalaki.">Polygyny</span></td>
+                        <td><span class="clickable female-voice" data-text="Ayon sa Bibliya, ang polygyny ay itinuturing na banal at tama. Sa Ezekiel 23:1-4, inilarawan ng Diyos ang kanyang sarili na may dalawang asawa.">Banal at Tama</span></td>
+                        <td><span class="clickable male-voice" data-text="Ezekiel 23:1-4, Jeremiah 31:31-34">Ezekiel 23:1-4</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable female-voice" data-text="Sa Genesis 20, pinagmasdan ng Diyos si Abimelech habang sinusubukan nitong kuha ang kanyang pangalawang asawa, at sinabing hindi ito nagkasala.">Kaso ni Abimelech</span></td>
+                        <td><span class="clickable male-voice" data-text="Pinayagan ng Diyos si Abimelech na kunin ang pangalawang asawa nang hindi ito nagkasala.">Pinayagan</span></td>
+                        <td><span class="clickable female-voice" data-text="Genesis 20">Genesis 20</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable male-voice" data-text="Si Joash ay gumawa ng tama sa mata ng Panginoon habang kumuha siya ng dalawang asawa.">Kaso ni Joash</span></td>
+                        <td><span class="clickable female-voice" data-text="Ayon sa 2 Chronicles 24:2-3, si Joash ay ginawang tama sa mata ng Panginoon ang kanyang pagkakaroon ng dalawang asawa.">Tama sa Mata ng Panginoon</span></td>
+                        <td><span class="clickable male-voice" data-text="2 Chronicles 24:2-3">2 Chronicles 24:2-3</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable female-voice" data-text="Sa Isaiah 4, ipinahiwatig na ang polygyny ay magiging paraan para sa mga kababaihan na alisin ang kanilang kahihiyan.">Propesiya sa Hinaharap</span></td>
+                        <td><span class="clickable male-voice" data-text="Ayon sa propesiya, ang mga kababaihan ay tatawaging banal sa pamamagitan ng polygyny.">Paraan upang Maging Banal</span></td>
+                        <td><span class="clickable female-voice" data-text="Isaiah 4">Isaiah 4</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="clickable male-voice" data-text="Ang pagdaragdag sa batas ng Diyos upang gawing kasalanan ang polygyny ay bawal.">Bawal Magdagdag sa Batas</span></td>
+                        <td><span class="clickable female-voice" data-text="Ayon sa Deuteronomy 12:32, bawal magdagdag o magbawas sa mga utos ng Diyos.">Deuteronomy 12:32</span></td>
+                        <td><span class="clickable male-voice" data-text="Deuteronomy 12:32">Deuteronomy 12:32</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="voice-indicator" id="voiceIndicator">
+            <span id="voiceText">Nagsasalita...</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const maleVoiceBtn = document.getElementById('maleVoiceBtn');
+            const femaleVoiceBtn = document.getElementById('femaleVoiceBtn');
+            const voiceIndicator = document.getElementById('voiceIndicator');
+            const voiceText = document.getElementById('voiceText');
+            
+            let currentVoiceType = 'male';
+            
+            // Get available voices
+            let voices = [];
+            function loadVoices() {
+                voices = speechSynthesis.getVoices();
+            }
+            
+            // Chrome loads voices asynchronously
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+            
+            loadVoices();
+            
+            maleVoiceBtn.addEventListener('click', function() {
+                currentVoiceType = 'male';
+                maleVoiceBtn.style.background = 'rgba(79, 189, 186, 0.4)';
+                femaleVoiceBtn.style.background = 'rgba(233, 69, 96, 0.2)';
+            });
+            
+            femaleVoiceBtn.addEventListener('click', function() {
+                currentVoiceType = 'female';
+                femaleVoiceBtn.style.background = 'rgba(233, 69, 96, 0.4)';
+                maleVoiceBtn.style.background = 'rgba(79, 189, 186, 0.2)';
+            });
+            
+            // Set initial button states
+            maleVoiceBtn.style.background = 'rgba(79, 189, 186, 0.4)';
+            
+            // Add click event to all clickable elements
+            const clickables = document.querySelectorAll('.clickable');
+            
+            clickables.forEach(element => {
+                element.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    speak(text, this.classList.contains('male-voice') ? 'male' : 'female');
+                });
+            });
+            
+            function speak(text, voiceType) {
+                // Cancel any ongoing speech
+                speechSynthesis.cancel();
+                
+                // Create a new utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Set language to Filipino
+                utterance.lang = 'tl-PH';
+                
+                // Find appropriate voice
+                let selectedVoice;
+                
+                if (voiceType === 'male') {
+                    // Try to find a male Filipino voice
+                    selectedVoice = voices.find(voice => 
+                        voice.lang.includes('tl') || 
+                        voice.lang.includes('fil') || 
+                        voice.name.includes('Filipino') ||
+                        voice.name.includes('Male')
+                    );
+                } else {
+                    // Try to find a female Filipino voice
+                    selectedVoice = voices.find(voice => 
+                        voice.lang.includes('tl') || 
+                        voice.lang.includes('fil') || 
+                        voice.name.includes('Filipino') ||
+                        voice.name.includes('Female')
+                    );
+                }
+                
+                // If no specific voice found, use the default
+                if (!selectedVoice) {
+                    selectedVoice = voices[0];
+                }
+                
+                utterance.voice = selectedVoice;
+                
+                // Show voice indicator
+                voiceIndicator.classList.add('active');
+                voiceText.textContent = voiceType === 'male' ? 'Lalaking Boses: Nagsasalita...' : 'Babaeng Boses: Nagsasalita...';
+                
+                // Handle speech events
+                utterance.onend = function() {
+                    voiceIndicator.classList.remove('active');
+                };
+                
+                utterance.onerror = function() {
+                    voiceIndicator.classList.remove('active');
+                    voiceText.textContent = 'Error sa Boses';
+                };
+                
+                // Speak the text
+                speechSynthesis.speak(utterance);
+            }
+        });
+    </script>
+</body>
+</html>
